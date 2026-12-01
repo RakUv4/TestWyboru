@@ -16,4 +16,20 @@ public class Pytanie {
         };
         this.poprawna = poprawna;
     }
+
+    public String getTrescPytania() {
+        return trescPytania;
+    }
+
+    public String[] getOdpowiedzi() {
+        return odpowiedzi;
+    }
+
+    public int getPoprawna() {
+        return poprawna;
+    }
+
+    public boolean isCzyPoprawdnieOdp() {
+        return czyPoprawdnieOdp;
+    }
 }
