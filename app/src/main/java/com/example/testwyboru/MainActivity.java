@@ -1,6 +1,7 @@
 package com.example.testwyboru;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -21,6 +22,7 @@ public class MainActivity extends AppCompatActivity {
     private RadioButton[] radioButtons;
     private TextView textView;
     private Button button;
+    private int aktualnePytanie;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,9 +45,19 @@ public class MainActivity extends AppCompatActivity {
                 radioButton1,radioButton2,radioButton3, radioButton4
         };
         utworzPytania();
+        wypelnijWidokPytania(0);
 
-wypelnijWidokPytania(0);
-
+        button.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        if (aktualnePytanie<pytaniaArrayList.size()-1){
+                            aktualnePytanie++;
+                            wypelnijWidokPytania(aktualnePytanie);
+                        }
+                    }
+                }
+        );
 
     }
     private void utworzPytania(){
